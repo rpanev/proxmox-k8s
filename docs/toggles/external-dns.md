@@ -33,7 +33,7 @@ Helm values: `helm-homelab/external-dns/values.yaml`.
 
 ```bash
 kubectl logs -n external-dns deploy/external-dns --tail=50
-# Cloudflare DNS should show A records for grafana., argocd., etc.
+# Cloudflare DNS should show A records for argocd., longhorn., etc.
 ```
 
 ## Pitfalls

@@ -11,7 +11,7 @@ spec:
       namespace: ${GATEWAY_NAMESPACE}
       sectionName: https
   hostnames:
-    - "longhorn.${GATEWAY_DOMAIN}"
+    - "${LONGHORN_HOSTNAME}.${GATEWAY_DOMAIN}"
   rules:
     - matches:
         - path:

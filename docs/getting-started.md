@@ -28,6 +28,10 @@ Edit at least:
 - `ENV_ID`, `LEADER_COUNT`, `WORKER_COUNT`
 - Platform toggles you need — see [toggles/](toggles/README.md)
 
+For Tailscale UI ingress, set `TAILSCALE_ENABLED=true`, the tailnet name, and
+operator OAuth credentials. Subnet routing and Kubernetes API proxying are
+separate options and default to `false`.
+
 ## 3. Configure VM placement
 
 | Stack | File |
@@ -53,29 +57,27 @@ Useful flags:
 | `--infra-only` | Terraform + inventory only |
 | `--serial-clones` | Force serial VM clones (also auto with `CEPH_STORAGE=true`) |
 
+`--helm-only` assumes the Tailscale operator already exists. A full Linux/K3s
+deploy installs it; with Talos, run the dedicated Tailscale playbook after
+bootstrap as described in [toggles/tailscale.md](toggles/tailscale.md).
+
 ## 5. Verify
 
 ```bash
 export KUBECONFIG=kubeconfigs/<ENV_ID>.kubeconfig
 kubectl get nodes
 kubectl get httproute -A
+kubectl get ingress -A
 ```
 
-Service URLs: `https://<hostname>.<GATEWAY_DOMAIN>` (when Gateway is enabled).
+With both access planes enabled:
 
-### Optional: Kasten backup
+- Gateway / LAN: `https://<hostname>.<GATEWAY_DOMAIN>`
+- Tailscale / VPN: `https://<hostname>.<TAILSCALE_TAILNET>`
 
-If `KASTEN_ENABLED=true` (and `VELERO_ENABLED=false`):
+The platform UIs are Argo CD and Longhorn.
 
-```bash
-kubectl get policies.config.kio.kasten.io -n kasten-io
-kubectl get profiles.config.kio.kasten.io -n kasten-io
-# UI: https://kasten.<GATEWAY_DOMAIN>/k10/
-```
-
-Longhorn is PVC storage; Kasten is backup — see [backup.md](backup.md).
-Apps stay Non-Compliant until the first successful policy run (02:00 by default
-or Run Once in the UI).
+Longhorn is PVC storage — see [backup.md](backup.md).
 
 ## 6. Tear down
 
@@ -88,6 +90,6 @@ Keeps `secrets.env`. Removes inventories, kubeconfigs, generated tfvars, etc.
 ## Next
 
 - [architecture.md](architecture.md) — what got created
-- [backup.md](backup.md) — Proxmox NFS / Longhorn / Kasten
+- [backup.md](backup.md) — Proxmox NFS / Longhorn
 - [toggles/](toggles/README.md) — enable optional platform pieces
 - [cloudflare-gateway.md](cloudflare-gateway.md) — if TLS/DNS fails

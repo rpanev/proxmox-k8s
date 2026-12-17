@@ -11,7 +11,7 @@ spec:
       namespace: ${GATEWAY_NAMESPACE}
       sectionName: https
   hostnames:
-    - "grafana.${GATEWAY_DOMAIN}"
+    - "${GRAFANA_HOSTNAME}.${GATEWAY_DOMAIN}"
   rules:
     - matches:
         - path:

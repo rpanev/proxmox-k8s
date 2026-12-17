@@ -6,6 +6,10 @@ DNS-01, external-dns for HTTPRoute A records. Needs `GATEWAY_ENABLED=true`
 [toggles/gateway.md](toggles/gateway.md) and
 [toggles/external-dns.md](toggles/external-dns.md).
 
+This LAN path can run in parallel with Tailscale MagicDNS ingress. Tailscale
+uses separate proxy pods and hostnames and does not replace the Gateway,
+MetalLB, Cloudflare DNS, or HTTPRoutes described here.
+
 ```bash
 # MetalLB IP on LAN — free address in 192.168.99.200-219 (210 = K8s API LB)
 GATEWAY_LB_IP=192.168.99.211
@@ -23,7 +27,7 @@ EXTERNAL_DNS_DOMAIN_FILTER=panev.cloud
 | Variable | Description |
 |----------|--------------|
 | `GATEWAY_LB_IP` | The LoadBalancer IP MetalLB assigns to the Envoy Gateway. Must be a **free** address on your LAN, outside the DHCP range. Here `.211` (note `.210` is the K3s API HAProxy LB). |
-| `GATEWAY_DOMAIN` | Base domain for all ingress hostnames. Services resolve as `<hostname>.<GATEWAY_DOMAIN>` (e.g. `grafana.homelab.panev.cloud`). |
+| `GATEWAY_DOMAIN` | Base domain for all ingress hostnames. Services resolve as `<hostname>.<GATEWAY_DOMAIN>` (e.g. `argocd.homelab.panev.cloud`). |
 | `ACME_EMAIL` | Contact email for the Let's Encrypt account (expiry notices). |
 | `LETSENCRYPT_STAGING` | `true` uses the Let's Encrypt **staging** CA (untrusted certs, high rate limits) for testing. `false` = production, trusted certs. |
 | `CLOUDFLARE_API_TOKEN` | Scoped Cloudflare token used by **both** cert-manager (DNS-01 challenge) and external-dns (A records). Treat as a secret. |
@@ -87,7 +91,7 @@ orange-cloud records elsewhere; grey-cloud gateway records are unaffected.
 ## How it fits together
 
 ```
-HTTPRoute (host: grafana.homelab.panev.cloud)
+HTTPRoute (host: argocd.homelab.panev.cloud)
         │
         ├─ external-dns ─────► Cloudflare A record → GATEWAY_LB_IP (192.168.99.211)
         │                       (zone: EXTERNAL_DNS_DOMAIN_FILTER, grey cloud)
@@ -98,7 +102,7 @@ HTTPRoute (host: grafana.homelab.panev.cloud)
         └─ Envoy Gateway ────► MetalLB LoadBalancer on GATEWAY_LB_IP
 ```
 
-A client on the LAN resolves `grafana.homelab.panev.cloud` → `192.168.99.211`,
+A client on the LAN resolves `argocd.homelab.panev.cloud` → `192.168.99.211`,
 hits Envoy Gateway, and gets a trusted TLS certificate.
 
 > For LAN-only resolution without Cloudflare, point your router/local DNS at
