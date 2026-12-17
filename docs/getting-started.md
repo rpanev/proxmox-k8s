@@ -75,22 +75,9 @@ With both access planes enabled:
 - Gateway / LAN: `https://<hostname>.<GATEWAY_DOMAIN>`
 - Tailscale / VPN: `https://<hostname>.<TAILSCALE_TAILNET>`
 
-The five platform UIs are Argo CD, Longhorn, Grafana, Prometheus, and Kasten.
+The platform UIs are Argo CD and Longhorn.
 
-### Optional: Kasten backup
-
-If `KASTEN_ENABLED=true` (and `VELERO_ENABLED=false`):
-
-```bash
-kubectl get policies.config.kio.kasten.io -n kasten-io
-kubectl get profiles.config.kio.kasten.io -n kasten-io
-# LAN: https://kasten.<GATEWAY_DOMAIN>/k10/
-# VPN: https://kasten.<TAILSCALE_TAILNET>/k10/
-```
-
-Longhorn is PVC storage; Kasten is backup — see [backup.md](backup.md).
-Apps stay Non-Compliant until the first successful policy run (02:00 by default
-or Run Once in the UI).
+Longhorn is PVC storage — see [backup.md](backup.md).
 
 ## 6. Tear down
 
@@ -103,6 +90,6 @@ Keeps `secrets.env`. Removes inventories, kubeconfigs, generated tfvars, etc.
 ## Next
 
 - [architecture.md](architecture.md) — what got created
-- [backup.md](backup.md) — Proxmox NFS / Longhorn / Kasten
+- [backup.md](backup.md) — Proxmox NFS / Longhorn
 - [toggles/](toggles/README.md) — enable optional platform pieces
 - [cloudflare-gateway.md](cloudflare-gateway.md) — if TLS/DNS fails

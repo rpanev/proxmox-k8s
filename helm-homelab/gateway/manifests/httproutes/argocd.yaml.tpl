@@ -11,7 +11,7 @@ spec:
       namespace: ${GATEWAY_NAMESPACE}
       sectionName: https
   hostnames:
-    - "argocd.${GATEWAY_DOMAIN}"
+    - "${ARGOCD_HOSTNAME}.${GATEWAY_DOMAIN}"
   rules:
     - matches:
         - path:

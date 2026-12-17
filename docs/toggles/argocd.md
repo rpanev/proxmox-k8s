@@ -16,7 +16,6 @@ ARGOCD_HOSTNAME=argocd
 - Helm release in namespace `argocd`
 - HTTPRoute when Gateway is enabled
 - Parallel MagicDNS HTTPS Ingress when Tailscale is enabled
-- ServiceMonitors for Grafana dashboard **19993** (needs Prometheus)
 
 ## GitLab repositories (tokens)
 
@@ -60,4 +59,4 @@ kubectl get ingress argocd-server -n argocd
 
 ## Related
 
-- [sealed-secrets.md](sealed-secrets.md)
+- [../tailscale.md](../tailscale.md)

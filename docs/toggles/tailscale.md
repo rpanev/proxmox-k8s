@@ -29,7 +29,7 @@ TAILSCALE_API_SERVER_PROXY=false
 
 With both `TAILSCALE_ENABLED=true` and `GATEWAY_ENABLED=true`, each enabled
 platform UI keeps its standard `https://<service>.<GATEWAY_DOMAIN>` URL and also
-gets `https://<service>.<TAILSCALE_TAILNET>`. Kasten uses `/k10/`.
+gets `https://<service>.<TAILSCALE_TAILNET>`.
 
 Subnet routing and the Kubernetes API proxy are independent of these UI URLs
 and remain disabled by default.
@@ -79,5 +79,4 @@ kubectl get connector -A   # empty when subnet routing is disabled
 
 ## Related
 
-- [tailscale-exporter.md](tailscale-exporter.md)
 - [../tailscale.md](../tailscale.md)

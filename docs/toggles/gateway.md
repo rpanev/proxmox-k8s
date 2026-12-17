@@ -21,7 +21,7 @@ LETSENCRYPT_STAGING=false
 1. MetalLB IP pool → `GATEWAY_LB_IP`
 2. Envoy Gateway + Gateway / Certificate manifests
 3. cert-manager ClusterIssuer (Cloudflare DNS-01)
-4. HTTPRoutes for platform UIs (Grafana, Argo CD, Longhorn, Kasten, …)
+4. HTTPRoutes for platform UIs (Argo CD, Longhorn)
 
 Full TLS/DNS detail: [../cloudflare-gateway.md](../cloudflare-gateway.md).
 
@@ -29,10 +29,6 @@ Gateway and Tailscale are independent access planes and can be enabled
 together. Gateway serves `<service>.<GATEWAY_DOMAIN>` through MetalLB; Tailscale
 serves `<service>.<TAILSCALE_TAILNET>` through operator-managed proxy pods.
 Both target the same ClusterIP Services.
-
-When `KASTEN_ENABLED=true`, deploy applies
-`helm-homelab/gateway/manifests/httproutes/kasten.yaml.tpl` →
-`https://kasten.<GATEWAY_DOMAIN>/k10/`.
 
 ## Configuration
 
@@ -54,7 +50,7 @@ Values / manifests: `helm-homelab/envoy-gateway/`, `helm-homelab/cert-manager/`,
 kubectl get gateway -A
 kubectl get httproute -A
 kubectl get certificate -A
-curl -kI https://grafana.${GATEWAY_DOMAIN}
+curl -kI https://argocd.${GATEWAY_DOMAIN}
 ```
 
 ## Related

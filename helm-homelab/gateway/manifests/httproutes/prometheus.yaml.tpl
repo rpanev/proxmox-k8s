@@ -11,7 +11,7 @@ spec:
       namespace: ${GATEWAY_NAMESPACE}
       sectionName: https
   hostnames:
-    - "prometheus.${GATEWAY_DOMAIN}"
+    - "${PROMETHEUS_HOSTNAME}.${GATEWAY_DOMAIN}"
   rules:
     - matches:
         - path:

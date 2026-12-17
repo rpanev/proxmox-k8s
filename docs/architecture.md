@@ -60,25 +60,20 @@ Five hosts: `node1` … `node5`. VM placement is set per stack in
 |-------|------|
 | Proxmox datastore (`SSD-storage` / Ceph) | VM disks on the hypervisor |
 | Longhorn | PVC runtime storage inside the cluster |
-| Kasten K10 (+ snapshot-controller) | App backup → NAS NFS export (`KASTEN_NFS_*`) |
 
-Full write-up: [backup.md](backup.md). Toggles: [kasten](toggles/kasten.md),
-[longhorn](toggles/longhorn.md), [snapshot-controller](toggles/snapshot-controller.md).
+Full write-up: [backup.md](backup.md). Toggle: [longhorn](toggles/longhorn.md).
 
 ## Platform stack (Helm)
 
 Controlled by toggles in `secrets.env` — see [toggles/](toggles/README.md).
 
-Typical critical path when Kasten is on:
+Typical critical path:
 
-`MetalLB → snapshot-controller → Longhorn → … → Kasten (after parallel Helm on Talos)`.
+`MetalLB → Longhorn → cert-manager → Envoy Gateway → Gateway/Certificate manifests`.
 
 ## Screenshots
 
 - [img/longhorn-dashboard.png](img/longhorn-dashboard.png) — Longhorn volumes / storage nodes
-- [img/grafana-homelab-dashboards.png](img/grafana-homelab-dashboards.png) — Homelab Grafana folder
-- [img/grafana-k8s-views-global.png](img/grafana-k8s-views-global.png) — Cluster overview
-- [img/grafana-logging-loki.png](img/grafana-logging-loki.png) — Loki logging
 - [img/grafana-cert-manager.png](img/grafana-cert-manager.png) — Wildcard certificate
 
 ## Related

@@ -10,7 +10,7 @@ how components fit together.
 |-----|-------------|
 | [getting-started.md](getting-started.md) | First deploy checklist |
 | [architecture.md](architecture.md) | Pipeline, VMs, IPs, screenshots |
-| [backup.md](backup.md) | **Longhorn vs Kasten vs Proxmox NFS** |
+| [backup.md](backup.md) | **Longhorn vs Proxmox NFS** |
 | [toggles/README.md](toggles/README.md) | **Platform toggles** — one page each |
 | [../README.md](../README.md) | Project overview + architecture diagram |
 
@@ -19,19 +19,16 @@ how components fit together.
 | Doc | Description |
 |-----|-------------|
 | [proxmox.md](proxmox.md) | Proxmox API token, templates, pool |
-| [platform.md](platform.md) | Hostnames, sizing, Grafana / Kasten |
+| [platform.md](platform.md) | Hostnames, sizing |
 | [cloudflare-gateway.md](cloudflare-gateway.md) | Gateway API, MetalLB, DNS-01, Universal SSL |
 | [tailscale.md](tailscale.md) | Parallel MagicDNS UI ingress, optional subnet/API routing |
 
-## Backup (app data)
+## Storage
 
 | Doc | Description |
 |-----|-------------|
-| [backup.md](backup.md) | Layers overview (Proxmox / Longhorn / K10) |
-| [toggles/kasten.md](toggles/kasten.md) | Kasten K10 + NFS Location + policies |
-| [toggles/snapshot-controller.md](toggles/snapshot-controller.md) | CSI VolumeSnapshot CRDs (`type: snap`) |
+| [backup.md](backup.md) | Layers overview (Proxmox / Longhorn) |
 | [toggles/longhorn.md](toggles/longhorn.md) | In-cluster PVC storage |
-| [toggles/velero.md](toggles/velero.md) | Optional S3 alternative (disable when using Kasten) |
 | [toggles/ceph-storage.md](toggles/ceph-storage.md) | Proxmox VM disks on Ceph or shared NFS |
 
 ## Images
@@ -43,9 +40,6 @@ Screenshots and diagrams live in [`img/`](img/):
 | [homelab-architecture.jpg](img/homelab-architecture.jpg) | Overview graphic (README) |
 | [homelab-infrastructure-diagram.jpg](img/homelab-infrastructure-diagram.jpg) | Infra flow diagram (`architecture.md`) |
 | [longhorn-dashboard.png](img/longhorn-dashboard.png) | Longhorn volumes / storage nodes |
-| [grafana-homelab-dashboards.png](img/grafana-homelab-dashboards.png) | Grafana Homelab folder |
-| [grafana-k8s-views-global.png](img/grafana-k8s-views-global.png) | Cluster overview |
-| [grafana-logging-loki.png](img/grafana-logging-loki.png) | Loki logging |
 | [grafana-cert-manager.png](img/grafana-cert-manager.png) | Wildcard cert status |
 
 ## Variable groups (not toggles)

@@ -31,30 +31,20 @@ Platform toggles (secrets.env — true/false):
   CEPH_STORAGE           Proxmox VM disks on Ceph (false → PROXMOX_DATASTORE_ID / NFS)
   PROXMOX_SHARED_STORAGE Spread VMs across nodes when using shared NFS (default true)
   PROXMOX_DATASTORE_ID   Datastore when CEPH_STORAGE=false (default SSD-storage)
-  TAILSCALE_ENABLED      Tailscale operator + Ingress (optional — remote VPN access)
   GATEWAY_ENABLED        Gateway API + MetalLB + cert-manager + Cloudflare TLS (home LAN)
   EXTERNAL_DNS_ENABLED   Cloudflare A records for HTTPRoutes → GATEWAY_LB_IP (default true)
-  LONGHORN_ENABLED       Worker data disks + Longhorn Helm
-  SNAPSHOT_CONTROLLER_ENABLED  CSI VolumeSnapshot CRDs + controller (Kasten/Longhorn)
-  DATADOG_ENABLED        Datadog Agent Helm (needs DATADOG_API_KEY)
-  PROMETHEUS_ENABLED     Prometheus + Grafana (kube-prometheus-stack)
-  LOKI_ENABLED           Loki log store + Ansible Promtail on all VMs
-  ALERTMANAGER_ENABLED   Alertmanager sub-chart (default false)
+  LONGHORN_ENABLED       Worker data disks + Longhorn Helm (platform storage)
   ARGOCD_ENABLED         Argo CD Helm
-  SEALED_SECRETS_ENABLED Sealed Secrets controller (GitOps secrets)
-  RELOADER_ENABLED       Stakater Reloader
-  VELERO_ENABLED         Velero Helm (needs VELERO_S3_* MinIO credentials)
-  KASTEN_ENABLED         Veeam Kasten K10 + NFS Location (KASTEN_NFS_*)
+  METRICS_SERVER_ENABLED Core metrics-server (HPA). Prometheus/Grafana → GitOps.
 
 Default (no flags):
   1. secrets.env → platform toggles, API keys, network, cluster size
   2. terraform init → plan → prompt "Apply? [y/N]" → apply
   3. ansible inventory (hosts.yml)
-  4a. --os=linux:  ansible deploy.yml (K3s → workers → Tailscale operator)
+  4a. --os=linux:  ansible deploy.yml (K3s → workers)
   4b. --os=talos:  ansible HAProxy on LB → talosctl bootstrap
-                    (run deploy-tailscale.yml separately for the operator)
   5. fetch kubeconfig (K3s via SSH or Talos via talosctl)
-  6. helm workloads (Gateway, Longhorn, Argo CD, …) — same toggles as K3s path
+  6. helm workloads (Gateway, Longhorn, Argo CD) — apps via HomeLab-GitOps
   7. cluster summary
 
 Config:
@@ -135,12 +125,7 @@ if ${HELM_ONLY}; then
   show_gateway_summary
   show_tailscale_summary
   show_longhorn_summary
-  show_datadog_summary
-  show_prometheus_summary
   show_argocd_summary
-  show_sealed_secrets_summary
-  show_velero_summary
-  show_kasten_summary
   echo "done."
   exit 0
 fi
@@ -152,7 +137,6 @@ if ! ${TALOS_MODE}; then
 fi
 write_ansible_tailscale_vars
 write_ansible_longhorn_vars
-write_ansible_loki_vars
 
 TF="$(terraform_bin)"
 cd "${TF_DIR}"
@@ -201,12 +185,7 @@ if ! ${INFRA_ONLY}; then
   show_gateway_summary
   show_tailscale_summary
   show_longhorn_summary
-  show_datadog_summary
-  show_prometheus_summary
   show_argocd_summary
-  show_sealed_secrets_summary
-  show_velero_summary
-  show_kasten_summary
 fi
 
 echo "done."
